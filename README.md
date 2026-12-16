@@ -1,4 +1,4 @@
-# Sales Data Dashboard (Assignment 2)
+# Sales Data Dashboard
 
 Data cleaning in Python and an interactive Power BI dashboard built from a sales dataset.
 Course project for **MGMT-6217 Data Analytics for CRM**, Fanshawe College (Data Analytics program).
