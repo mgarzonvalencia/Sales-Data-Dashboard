@@ -1,80 +1,81 @@
 # Sales Data Dashboard
 
-Data cleaning in Python and an interactive Power BI dashboard built from a sales dataset.
-Course project for **MGMT-6217 Data Analytics for CRM**, Fanshawe College (Data Analytics program).
+**Python data cleaning + an interactive Power BI dashboard for sales performance analysis.**
+
+A practice project to show an end-to-end analytics workflow: clean a raw sales file with Python, model it in Power BI, and present the results in a one-page dashboard that a sales team can use.
 
 ![Dashboard preview](images/dashboard_preview.png)
 
 ## About the Project
 
-A sales team needs to see how the business is doing and where sales are lagging. I took a raw sales file
-(1,330 orders, 48 countries, orders from Jan 2010 to Jul 2017), cleaned it with Python (pandas), and
-built a one-page Power BI dashboard with:
+Sales teams need a quick way to see how the business is performing and where sales are falling behind. This project takes a raw sales dataset (1,330 orders, 48 European countries, January 2010 to July 2017) and turns it into a dashboard that answers those questions.
 
-- Filters: date range, item type and country
-- KPI cards: revenue, profit, profit margin and units sold (current month and year to date)
-- Revenue trend by month, with the peak and the dip highlighted
-- Revenue by sales channel (online vs. offline) and by customer segment
-- Revenue and profit by item type, with the profit margin shown on each item
-- Top 5 and bottom 5 item types by revenue
+**The dashboard includes:**
 
-I also wrote a one-page methodology note about the data cleaning steps, my assumptions, and the limits of the data
-for finding the reasons behind a lagging region.
+- **Filters:** date range, item type and country
+- **KPI cards:** revenue, profit, profit margin and units sold, each for the current month and year to date
+- **Revenue trend:** six-month line chart with the peak and the dip highlighted
+- **Revenue by sales channel** (online vs. offline) and **by customer segment**
+- **Revenue and profit by item type**, with the profit margin shown for each item
+- **Top 5 and bottom 5 item types** by revenue
 
-## Your Role
+A one-page [methodology note](docs/Methodology_Note_Miguel_Garzon.pdf) explains the cleaning steps, my assumptions and the limits of the data.
 
-**100% my own work.** I did every part of the project on my own:
+## My Role
 
-- Data cleaning and checks (Python / pandas)
-- Data model and DAX measures (Power BI)
-- Dashboard design (wireframe, layout, colors, titles)
-- Written communication (methods note)
+This was an individual project, and I did all of the work:
+
+- Data cleaning and validation (Python, pandas)
+- Data modeling and DAX measures (Power BI)
+- Dashboard design: wireframe, layout, colors and titles
+- Documentation and written communication
 
 ## Key Skills & Tools
 
-- **Python (pandas, Jupyter):** loading, checking and cleaning data. See [notebooks/Assignment2_Dashboard.ipynb](notebooks/Assignment2_Dashboard.ipynb)
-- **Data cleaning:** date conversion, duplicate checks, ship date vs. order date checks, negative values, missing values, snake_case column names. See [notebooks/](notebooks/) and [data/clean/](data/clean/)
-- **Power BI and Power Query:** column renaming and a custom customer segment column. See [powerbi/Assignment2_Dashboard.pbix](powerbi/Assignment2_Dashboard.pbix)
-- **DAX:** calendar table, current month and YTD measures, profit margin, peak and dip markers. See [powerbi/Assignment2_Dashboard.pbix](powerbi/Assignment2_Dashboard.pbix)
-- **Dashboard design:** wireframe, clear titles, consistent colors, slicers and filters. See [docs/dashboard_wireframe.png](docs/dashboard_wireframe.png) and [images/](images/)
-- **Business writing:** [docs/Methodology_Note_Miguel_Garzon.pdf](docs/Methodology_Note_Miguel_Garzon.pdf)
+| Skill / Tool | What I did | Where to look |
+|---|---|---|
+| **Python (pandas, Jupyter)** | Loaded, checked and cleaned the data | [notebooks/Assignment2_Dashboard.ipynb](notebooks/Assignment2_Dashboard.ipynb) |
+| **Data quality checks** | Converted text dates to dates; checked duplicate IDs, missing values, negative values and ship dates before order dates | [notebooks/](notebooks/), [data/clean/](data/clean/) |
+| **Power Query** | Renamed columns to snake_case; created a customer segment column | [powerbi/Assignment2_Dashboard.pbix](powerbi/Assignment2_Dashboard.pbix) |
+| **DAX** | Calendar table, current month and YTD measures, profit margin, peak and dip markers | [powerbi/Assignment2_Dashboard.pbix](powerbi/Assignment2_Dashboard.pbix) |
+| **Dashboard design** | Wireframe, KPI cards, slicers, charts with consistent colors | [docs/dashboard_wireframe.png](docs/dashboard_wireframe.png), [images/](images/) |
+| **Documentation** | Methodology note with assumptions and limitations | [docs/Methodology_Note_Miguel_Garzon.pdf](docs/Methodology_Note_Miguel_Garzon.pdf) |
 
 ## Project Highlights
 
-- Checked and cleaned the raw file (**1,330 orders**): text dates converted to real dates, and no duplicate order IDs, missing values, negative values or ship dates before order dates.
-- Total revenue across the full history is about **$1.70B**, with an overall profit margin of about **29%**.
-- **Item types with the most revenue are not the most profitable.** Clothes has the highest margin (about 67%) and Meat the lowest (about 14%).
-- Online and offline channels are close (about $830M online vs. $873M offline over the full history).
-- Dashboard default view (Feb to Jul 2017) shows the revenue **peak in March ($24.1M)** and the **dip in April ($14.4M)**. Current month (Jul 2017) has $23.5M revenue and a 31.4% margin.
+- Checked and cleaned the raw file (1,330 orders). There were no duplicate order IDs, missing values, negative values or ship dates before order dates.
+- Total revenue over the full history is about **$1.70B**, with an overall profit margin of about **29%**.
+- **The items with the most revenue are not the most profitable.** Clothes has the highest margin (about 67%) and Meat the lowest (about 14%).
+- Online and offline sales are close: about **$830M online vs. $873M offline** over the full history.
+- In the default view (Feb to Jul 2017), revenue **peaks in March ($24.1M)** and **dips in April ($14.4M)**. The current month (July 2017) shows $23.5M revenue and a 31.4% margin.
 
 ## How to Navigate the Repo
 
 ```
-sales-data-dashboard/
+Sales-Data-Dashboard/
 ├── README.md
 ├── data/
 │   ├── raw/        Original file (Assignment2_data.csv)
 │   └── clean/      Cleaned file used in Power BI (Assignment2_data_clean.csv)
-├── notebooks/      Jupyter notebook with the cleaning steps (Assignment2_Dashboard.ipynb)
-├── powerbi/        Power BI file (Assignment2_Dashboard.pbix)
+├── notebooks/      Jupyter notebook with the cleaning steps
+├── powerbi/        Power BI dashboard file (.pbix)
 ├── docs/           Methodology note (PDF) and dashboard wireframe
 └── images/         Dashboard preview (PNG) and PDF export
 ```
 
-To follow the work in order: (1) `data/raw`, (2) `notebooks`, (3) `data/clean`, (4) `powerbi`, (5) `docs`.
-To open the dashboard you need Power BI Desktop (free, Windows).
+Suggested order: `data/raw` → `notebooks` → `data/clean` → `powerbi` → `docs`.
+To open the dashboard file you need Power BI Desktop (free, Windows).
 
-## Privacy / Client Note
-
-The dataset was provided by the course for learning. It is a sample sales dataset, not real client data,
-and it contains no personal information (no customer names or contact details). Nothing was anonymized
-or changed to hide a client.
-
-## Notes and Assumptions
+## Assumptions & Limitations
 
 - The data has no customer segment field, so I used **Order Priority** (C, H, M, L = Critical, High, Medium, Low) as a stand-in. This is an assumption.
-- All countries are in one region (Europe), so the "lagging region" is treated as the lagging country.
+- All countries are in one region (Europe), so a "lagging region" is treated as a lagging country.
 - July 2017 is a partial month (the data ends on 2017-07-23).
+- The data covers orders only (no customer, marketing or competitor data), so it can show *where* sales are low but not *why*.
+
+## Privacy Note
+
+The dataset is a sample sales dataset used for practice. It is not real client data and contains no personal information (no customer names or contact details). Nothing was anonymized or altered to protect a client.
 
 ---
-*Miguel Garzon, Data Analytics, Fanshawe College*
+**Miguel Garzon** | Data Analytics
